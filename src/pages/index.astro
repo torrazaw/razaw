@@ -29,6 +29,8 @@ const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.
     </div>
   </div>
   <main>
+    <div class="stage">
+    {site.photo && <img class="profile-img" src={site.photo} alt={site.name} />}
     <section class="view active" id="view-work">
       <div class="hero">
         <p class="hero-eyebrow"><span class="hero-dot"></span>{site.name} — Creative Designer</p>
@@ -67,6 +69,7 @@ const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.
         <ul class="about-list about-list-exp">{experience.map((x) => <li>{x.photo && <img class="feature-img" src={x.photo} alt="" loading="lazy" />}<p class="exp-company">{x.company}</p><p class="exp-role">{x.role}</p><p class="exp-date">{x.date}</p><p class="exp-desc">{x.desc}</p></li>)}</ul>
       </div>
     </section>
+  </div>
   </main>
   <footer class="site-footer">
     <div class="footer-cols">
@@ -91,6 +94,7 @@ const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.
   document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + b.dataset.view));
     document.querySelectorAll('.nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.view === b.dataset.view));
+    document.querySelector('.profile-img')?.classList.toggle('big', b.dataset.view === 'info');
     window.scrollTo({ top: 0 });
   }));
 </script>
