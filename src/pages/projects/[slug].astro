@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+export function getStaticPaths() {
+  const files = import.meta.glob('../../projects/*.md', { eager: true });
+  return Object.entries(files).map(([path, project]) => ({
+    params: { slug: path.split('/').pop().replace('.md', '') },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+const p = project.frontmatter;
+const Content = project.Content;
+---
+<Base title={p.title}>
+  <a href="/">Back to all projects</a>
+  <h2>{p.title}</h2>
+  <p>{p.category}</p>
+  {p.cover && <img src={p.cover} alt={p.title} />}
+  <p>{p.summary}</p>
+  {p.link && <p><a href={p.link}>Open link</a></p>}
+  <Content />
+</Base>
