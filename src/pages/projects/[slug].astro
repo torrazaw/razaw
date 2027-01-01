@@ -12,11 +12,13 @@ const p = project.frontmatter;
 const Content = project.Content;
 ---
 <Base title={p.title}>
-  <a href="/">Back to all projects</a>
+  <main><div class="view active">
+  <a href="/">← Back to all projects</a>
   <h2>{p.title}</h2>
   <p>{p.category}</p>
   {p.cover && <img src={p.cover} alt={p.title} />}
   <p>{p.summary}</p>
   {p.link && <p><a href={p.link}>Open link</a></p>}
   <Content />
+  </div></main>
 </Base>
