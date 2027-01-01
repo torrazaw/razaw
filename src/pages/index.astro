@@ -6,6 +6,9 @@ const load = (files) => Object.entries(files)
   .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
 const projects = load(import.meta.glob('../projects/*.md', { eager: true }));
 const certs = load(import.meta.glob('../certificates/*.md', { eager: true }));
+const byOrder = (files) => load(files).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const education = byOrder(import.meta.glob('../education/*.md', { eager: true }));
+const experience = byOrder(import.meta.glob('../experience/*.md', { eager: true }));
 const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.resume], ['YouTube', site.youtube]].filter(([, url]) => url);
 ---
 <Base title={`${site.name} — Creative Designer`}>
@@ -53,7 +56,7 @@ const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.
       <p class="about-intro">{site.about}</p>
       <div class="about-block">
         <h4><span class="hero-dot"></span>Education</h4>
-        <ul class="about-list">{site.education?.map((e) => <li><p class="about-item-title">{e.title}</p><p class="about-item-desc">{e.desc}</p></li>)}</ul>
+        <ul class="about-list">{education.map((e) => <li>{e.photo && <img class="feature-img" src={e.photo} alt="" loading="lazy" />}<p class="about-item-title">{e.title}</p><p class="about-item-desc">{e.desc}</p></li>)}</ul>
       </div>
       <div class="about-block">
         <h4><span class="hero-dot"></span>Certificates</h4>
@@ -61,7 +64,7 @@ const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.
       </div>
       <div class="about-block">
         <h4><span class="hero-dot"></span>Experience</h4>
-        <ul class="about-list about-list-exp">{site.experience?.map((x) => <li><p class="exp-company">{x.company}</p><p class="exp-role">{x.role}</p><p class="exp-date">{x.date}</p><p class="exp-desc">{x.desc}</p></li>)}</ul>
+        <ul class="about-list about-list-exp">{experience.map((x) => <li>{x.photo && <img class="feature-img" src={x.photo} alt="" loading="lazy" />}<p class="exp-company">{x.company}</p><p class="exp-role">{x.role}</p><p class="exp-date">{x.date}</p><p class="exp-desc">{x.desc}</p></li>)}</ul>
       </div>
     </section>
   </main>
