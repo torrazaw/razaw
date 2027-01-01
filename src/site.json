@@ -1,9 +1,21 @@
 {
+  "education": [
+    {
+      "title": "University of the People",
+      "desc": "Currently pursuing a Bachelor of Computer Science, expected to graduate in 2030."
+    },
+    {
+      "title": "University of Medicine 2, Yangon",
+      "desc": "Studied medicine through Final Part 1 of the MBBS program before my studies were interrupted by the political crisis in Myanmar."
+    }
+  ],
+  "experience": [],
   "name": "Ra Zaw",
   "headline": "I design brands, build websites, and explore filmmaking.",
   "about": "I'm a Bangkok-based creative designer working across brand identity, web design, and filmmaking. My path has taken a few unexpected turns — from studying medicine in Myanmar to building brands and telling stories through design — and I bring that varied background into every project I take on.",
   "email": "torrazaw@gmail.com",
   "location": "Creative Designer. Based in Bangkok.",
+  "photo": "/images/IMG_1962.jpg",
   "youtube": "",
   "resume": "/files/Tor.pdf",
   "skills": [
@@ -19,16 +31,5 @@
     "Google Workspace",
     "Microsoft Office",
     "GitHub"
-  ],
-  "education": [
-    {
-      "title": "University of the People",
-      "desc": "Currently pursuing a Bachelor of Computer Science, expected to graduate in 2030."
-    },
-    {
-      "title": "University of Medicine 2, Yangon",
-      "desc": "Studied medicine through Final Part 1 of the MBBS program before my studies were interrupted by the political crisis in Myanmar."
-    }
-  ],
-  "experience": []
+  ]
 }
