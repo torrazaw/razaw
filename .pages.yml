@@ -1,0 +1,39 @@
+media:
+  input: public/images
+  output: /images
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/projects
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Logo, Social Media, Website, POS System, Film & Video]
+      - { name: cover, label: Cover image, type: image }
+      - { name: summary, label: Short description, type: text }
+      - { name: link, label: Link (website or video), type: string }
+      - { name: date, label: Date, type: date }
+      - { name: body, label: Details, type: rich-text }
+  - name: certificates
+    label: Certificates
+    type: collection
+    path: src/certificates
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: issuer, label: Issuer, type: string }
+      - { name: date, label: Date, type: date }
+      - { name: link, label: Verify link, type: string }
+  - name: site
+    label: Profile
+    type: file
+    path: src/site.json
+    fields:
+      - { name: name, type: string }
+      - { name: headline, type: string }
+      - { name: about, type: text }
+      - { name: email, type: string }
