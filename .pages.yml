@@ -1,6 +1,13 @@
 media:
-  input: public/images
-  output: /images
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+  - name: files
+    label: Files (PDF)
+    input: public/files
+    output: /files
+    extensions: [pdf]
 content:
   - name: projects
     label: Projects
@@ -26,6 +33,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: issuer, label: Issuer, type: string }
+      - { name: image, label: Certificate image, type: image }
       - { name: date, label: Date, type: date }
       - { name: link, label: Verify link, type: string }
   - name: site
@@ -37,3 +45,24 @@ content:
       - { name: headline, type: string }
       - { name: about, type: text }
       - { name: email, type: string }
+      - { name: location, type: string }
+      - { name: youtube, label: YouTube link, type: string }
+      - { name: resume, label: Resume (PDF), type: file, options: { media: files } }
+      - { name: skills, type: string, list: true }
+      - name: education
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: desc, type: text }
+      - name: experience
+        type: object
+        list: true
+        fields:
+          - { name: company, type: string }
+          - { name: role, type: string }
+          - { name: date, type: string }
+          - { name: desc, type: text }
+settings:
+  content:
+    merge: true
