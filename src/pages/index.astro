@@ -6,7 +6,7 @@ const load = (files) => Object.entries(files)
   .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
 const projects = load(import.meta.glob('../projects/*.md', { eager: true }));
 const certs = load(import.meta.glob('../certificates/*.md', { eager: true }));
-const links = [['Resume', site.resume], ['Email', site.email && `mailto:${site.email}`], ['YouTube', site.youtube]].filter(([, url]) => url);
+const links = [['Email', site.email && `mailto:${site.email}`], ['Resume', site.resume], ['YouTube', site.youtube]].filter(([, url]) => url);
 ---
 <Base title={`${site.name} — Creative Designer`}>
   <div class="topbar">
