@@ -36,6 +36,28 @@ content:
       - { name: image, label: Certificate image, type: image }
       - { name: date, label: Date, type: date }
       - { name: link, label: Verify link, type: string }
+  - name: experience
+    label: Experience
+    type: collection
+    path: src/experience
+    filename: "{year}{month}{day}-{primary}.md"
+    fields:
+      - { name: company, label: "Company", type: string, required: true }
+      - { name: role, label: "Role", type: string }
+      - { name: date, label: "Date", type: string }
+      - { name: desc, label: "Description", type: text }
+      - { name: photo, label: "Feature photo", type: image }
+      - { name: order, label: "Order (1 = top)", type: number }
+  - name: education
+    label: Education
+    type: collection
+    path: src/education
+    filename: "{year}{month}{day}-{primary}.md"
+    fields:
+      - { name: title, label: "School or course", type: string, required: true }
+      - { name: desc, label: "Description", type: text }
+      - { name: photo, label: "Feature photo", type: image }
+      - { name: order, label: "Order (1 = top)", type: number }
   - name: site
     label: Profile
     type: file
@@ -49,20 +71,6 @@ content:
       - { name: youtube, label: YouTube link, type: string }
       - { name: resume, label: Resume (PDF), type: file, options: { media: files } }
       - { name: skills, type: string, list: true }
-      - name: education
-        type: object
-        list: true
-        fields:
-          - { name: title, type: string }
-          - { name: desc, type: text }
-      - name: experience
-        type: object
-        list: true
-        fields:
-          - { name: company, type: string }
-          - { name: role, type: string }
-          - { name: date, type: string }
-          - { name: desc, type: text }
 settings:
   content:
     merge: true
