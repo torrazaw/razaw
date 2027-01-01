@@ -6,38 +6,88 @@ const load = (files) => Object.entries(files)
   .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
 const projects = load(import.meta.glob('../projects/*.md', { eager: true }));
 const certs = load(import.meta.glob('../certificates/*.md', { eager: true }));
-const categories = [...new Set(projects.map((p) => p.category))];
+const links = [['Resume', site.resume], ['Email', site.email && `mailto:${site.email}`], ['YouTube', site.youtube]].filter(([, url]) => url);
 ---
-<Base title={site.name}>
-  <h1>{site.name}</h1>
-  <p>{site.headline}</p>
-  <h2>Projects</h2>
-  <div class="filters">
-    <button data-filter="" aria-pressed="true">All</button>
-    {categories.map((c) => <button data-filter={c} aria-pressed="false">{c}</button>)}
+<Base title={`${site.name} — Creative Designer`}>
+  <div class="topbar">
+    <div class="nav-group">
+      <button class="nav-btn active" data-view="work">Work</button>
+      <button class="nav-btn" data-view="info">Info</button>
+    </div>
+    <div class="menu-wrap">
+      <button class="burger-btn" aria-label="Open menu">
+        <div class="burger-line"></div><div class="burger-line burger-line-mirror"></div><div class="burger-line"></div>
+      </button>
+      <div class="overlay">
+        <div class="overlay-links">
+          {links.map(([label, url]) => <a class="overlay-link" href={url}><span class="label">{label}</span><span class="arrow">↗</span></a>)}
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="grid">
-    {projects.map((p) => (
-      <a class="card" href={`/projects/${p.slug}/`} data-category={p.category}>
-        {p.cover ? <img class="thumb" src={p.cover} alt="" loading="lazy" /> : <div class="thumb" />}
-        <strong>{p.title}</strong><br /><small>{p.category}</small>
-      </a>
-    ))}
-  </div>
-  <h2>Certificates</h2>
-  <ul>
-    {certs.map((c) => <li>{c.title}, {c.issuer} {c.link && <a href={c.link}>Verify</a>}</li>)}
-  </ul>
-  <h2>About</h2>
-  <p>{site.about}</p>
-  {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+  <main>
+    <section class="view active" id="view-work">
+      <div class="hero">
+        <p class="hero-eyebrow"><span class="hero-dot"></span>{site.name} — Creative Designer</p>
+        <h1 class="hero-headline">{site.headline}</h1>
+        <p class="hero-line-1">{site.location}</p>
+      </div>
+      <div class="skills-block">
+        <h4>Software</h4>
+        <div class="skills-list">{site.skills?.map((s) => <span class="skill-chip">{s}</span>)}</div>
+      </div>
+      <p class="eyebrow">Selected — 01</p>
+      <h2>Work</h2>
+      <div class="samples">
+        {projects.map((p, i) => (
+          <a class={`sample ${p.category === 'Film & Video' ? 'film' : 'brand'}`} href={`/projects/${p.slug}/`}>
+            <div><p class="sample-cat">{p.category}</p><p class="sample-title">{p.title}</p></div>
+            <div class="sample-frame">{p.cover ? <img src={p.cover} alt="" loading="lazy" /> : <span class="frame-index">{String(i + 1).padStart(2, '0')}</span>}</div>
+            <p class="sample-desc">{p.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="view" id="view-info">
+      <p class="about-eyebrow"><span class="hero-dot"></span>About Me</p>
+      <p class="about-intro">{site.about}</p>
+      <div class="about-block">
+        <h4><span class="hero-dot"></span>Education</h4>
+        <ul class="about-list">{site.education?.map((e) => <li><p class="about-item-title">{e.title}</p><p class="about-item-desc">{e.desc}</p></li>)}</ul>
+      </div>
+      <div class="about-block">
+        <h4><span class="hero-dot"></span>Certificates</h4>
+        <ul class="about-list">{certs.map((c) => <li><p class="about-item-title">{c.title}</p><p class="about-item-desc">{c.issuer} {c.link && <a href={c.link}>Verify ↗</a>}</p>{c.image && <a href={c.image} target="_blank"><img class="cert-img" src={c.image} alt={c.title} loading="lazy" /></a>}</li>)}</ul>
+      </div>
+      <div class="about-block">
+        <h4><span class="hero-dot"></span>Experience</h4>
+        <ul class="about-list about-list-exp">{site.experience?.map((x) => <li><p class="exp-company">{x.company}</p><p class="exp-role">{x.role}</p><p class="exp-date">{x.date}</p><p class="exp-desc">{x.desc}</p></li>)}</ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-col"><h4>Main</h4>
+        <button class="footer-link" data-view="work">Work</button>
+        <button class="footer-link" data-view="info">Info</button>
+      </div>
+      <div class="footer-col"><h4>Contact</h4>
+        {links.map(([label, url]) => <a class="footer-link" href={url}>{label} ↗</a>)}
+      </div>
+    </div>
+    <p class="footer-copyright">© {new Date().getFullYear()} {site.name}. All Rights Reserved.</p>
+  </footer>
 </Base>
 <script>
-  const buttons = document.querySelectorAll('[data-filter]');
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('[data-category]').forEach((card) => {
-      card.hidden = !!b.dataset.filter && card.dataset.category !== b.dataset.filter;
-    });
+  const burger = document.querySelector('.burger-btn');
+  const overlay = document.querySelector('.overlay');
+  const menu = (open) => { overlay.classList.toggle('open', open); burger.classList.toggle('open', open); };
+  burger.addEventListener('click', () => menu(!overlay.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) menu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + b.dataset.view));
+    document.querySelectorAll('.nav-btn').forEach((n) => n.classList.toggle('active', n.dataset.view === b.dataset.view));
+    window.scrollTo({ top: 0 });
   }));
 </script>
