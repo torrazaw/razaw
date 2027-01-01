@@ -68,6 +68,7 @@ content:
       - { name: about, type: text }
       - { name: email, type: string }
       - { name: location, type: string }
+      - { name: photo, label: Profile photo, type: image }
       - { name: youtube, label: YouTube link, type: string }
       - { name: resume, label: Resume (PDF), type: file, options: { media: files } }
       - { name: skills, type: string, list: true }
